@@ -11,7 +11,6 @@ License:	GPL v2+
 Group:		Libraries
 Source0:	https://downloads.sourceforge.net/fuse-emulator/%{name}-%{version}.tar.gz
 # Source0-md5:	45f4244d5ca0bff210e63de7c0bf1090
-#Patch0:		%{name}-pc.patch
 URL:		https://fuse-emulator.sourceforge.net/libspectrum.php
 BuildRequires:	autoconf >= 2.50
 BuildRequires:	automake >= 1:1.11
@@ -21,6 +20,7 @@ BuildRequires:	libgcrypt-devel >= 1.1.42
 BuildRequires:	libtool >= 2:2
 BuildRequires:	pkgconfig >= 1:0.7
 BuildRequires:	zlib-devel
+Requires:	libgcrypt%{?_isa} >= 1.1.42
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %description
@@ -37,12 +37,11 @@ na różnych wariantach systemu Unix, Win32 i Mac OS X.
 Summary:	ZX Spectrum emulator file format library - development
 Summary(pl.UTF-8):	Część dla programistów używających biblioteki libspectrum
 Group:		Development/Libraries
-Requires:	%{name} = %{version}-%{release}
-Requires:	audiofile-devel >= 0.2.3
-Requires:	bzip2-devel >= 1.0
-Requires:	glib2-devel >= 2.0.0
-Requires:	libgcrypt-devel >= 1.1.42
-Requires:	zlib-devel
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	bzip2-devel%{?_isa} >= 1.0
+Requires:	glib2-devel%{?_isa} >= 2.0.0
+Requires:	libgcrypt-devel%{?_isa} >= 1.1.42
+Requires:	zlib-devel%{?_isa}
 
 %description devel
 The libspectrum-devel package contains the header files and
@@ -67,7 +66,6 @@ Statyczna wersja biblioteki libspectrum.
 
 %prep
 %setup -q
-#%%patch -P0 -p1
 
 # don't BR both glib versions
 echo 'AC_DEFUN([AM_PATH_GLIB],[$3])' >> acinclude.m4
