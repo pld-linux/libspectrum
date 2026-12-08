@@ -5,13 +5,13 @@
 Summary:	ZX Spectrum emulator file format library
 Summary(pl.UTF-8):	Biblioteka do obsługi formatów plików emulatorów ZX Spectrum
 Name:		libspectrum
-Version:	1.8.0
+Version:	1.9.0
 Release:	1
 License:	GPL v2+
 Group:		Libraries
 Source0:	https://downloads.sourceforge.net/fuse-emulator/%{name}-%{version}.tar.gz
-# Source0-md5:	30b0eaf01ae654d1c0d320b1110b80df
-Patch0:		%{name}-pc.patch
+# Source0-md5:	45f4244d5ca0bff210e63de7c0bf1090
+#Patch0:		%{name}-pc.patch
 URL:		https://fuse-emulator.sourceforge.net/libspectrum.php
 BuildRequires:	autoconf >= 2.50
 BuildRequires:	automake >= 1:1.11
@@ -67,7 +67,7 @@ Statyczna wersja biblioteki libspectrum.
 
 %prep
 %setup -q
-%patch -P0 -p1
+#%%patch -P0 -p1
 
 # don't BR both glib versions
 echo 'AC_DEFUN([AM_PATH_GLIB],[$3])' >> acinclude.m4
